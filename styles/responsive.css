@@ -1,0 +1,121 @@
+@media (max-width: 768px) {
+
+
+  .app-container {
+    grid-template-columns: 1fr;
+    height: 100vh;
+  }
+
+  .tables-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    overflow-y: auto;
+  }
+  .menu-panel{
+    overflow-y: auto;
+  }
+ 
+  .table-search,
+  .menu-search {
+    width: 100%;
+    font-size: 14px;
+  }
+
+
+  .add-table-btn,
+  .add-menu-btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+
+  .table-card {
+    padding: 12px;
+  }
+
+  .table-card h3 {
+    font-size: 14px;
+  }
+
+  .table-card p {
+    font-size: 12px;
+  }
+
+
+  .menu-item {
+    padding: 12px;
+  }
+
+  .menu-item h3 {
+    font-size: 14px;
+  }
+
+  .price {
+    font-size: 14px;
+  }
+
+
+  .modal {
+    width: 95%;
+    max-width: none;
+    margin: 0 10px;
+  }
+
+  .modal-body {
+    max-height: 65vh;
+  }
+
+  
+  .qty-btn,
+  .delete-btn {
+    min-width: 36px;
+    height: 36px;
+  }
+
+ 
+  #menuForm:not(.hidden) {
+    flex-direction: column;
+  }
+
+  #menuForm label {
+    flex: 1 1 100%;
+  }
+
+  .btn-primary,
+  .btn-danger {
+    width: 100%;
+  }
+}
+
+/* used to print only bill details */
+@media print {
+
+ 
+  body * {
+    visibility: hidden;
+  }
+
+ 
+  #billModal,
+  #billModal * {
+    visibility: visible;
+  }
+
+ 
+  #billModal {
+    position: absolute;
+    inset: 0;
+    background: white;
+  }
+
+  .modal {
+    box-shadow: none;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+  }
+  .bill-footer {
+    display: none;
+  }
+}

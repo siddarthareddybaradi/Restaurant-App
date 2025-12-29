@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant App</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+
+<body>
+  
+  <div class="app-container">
+
+    <!--table section-->
+    <aside class="tables-panel">
+      <h2 class="panel-title">Tables</h2>
+      <button class="add-table-btn">Add new Table</button>
+      <input
+        type="text"
+        class="table-search"
+        placeholder="Search table..."
+      />
+
+      <div class="tables-list">
+        <!-- Table Card -->
+        <div class="table-card active">
+          <h3>Table - 1</h3>
+          <p>₹300 | Items: 2</p>
+        </div>
+
+        <div class="table-card">
+          <h3>Table - 2</h3>
+          <p>₹0 | Items: 0</p>
+        </div>
+
+        <div class="table-card">
+          <h3>Table - 3</h3>
+          <p>₹999 | Items: 4</p>
+        </div>
+      </div>
+    </aside>
+
+    <!--menu section -->
+    <main class="menu-panel">
+      <h2 class="panel-title">Menu</h2>
+      <button class="add-menu-btn">Add New Menu</button>
+      <input
+      type="text"
+      class="menu-search"
+      placeholder="Search menu by item, course..."
+      />
+
+      <div class="menu-list">
+        
+        <div class="menu-item" draggable="true">
+          <div>
+            <h3>Crusty Garlic Focaccia with Melted Cheese</h3>
+            <span class="menu-type">Starter</span>
+          </div>
+          <span class="price">₹105</span>
+        </div>
+
+        <div class="menu-item" draggable="true">
+          <div>
+            <h3>French Fries</h3>
+            <span class="menu-type">Snacks</span>
+          </div>
+          <span class="price">₹105</span>
+        </div>
+
+        <div class="menu-item" draggable="true">
+          <div>
+            <h3>French Fries with Cheese & Jalapenos</h3>
+            <span class="menu-type">Snacks</span>
+          </div>
+          <span class="price">₹135</span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!--Modal item for popup for table details -->
+  <div class="modal-overlay hidden">
+    <div class="modal">
+      <header class="modal-header">
+        <h3>Table - 1 Order Details</h3>
+        <button class="close-btn">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <p>Order details will appear here.</p>
+      </div>
+
+      <footer class="modal-footer">
+        <button class="btn-danger">Generate Bill</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- add table and menu modal -->
+<div class="modal-overlay hidden" id="formModal">
+  <div class="modal">
+    <header class="modal-header">
+      <h3 id="formModalTitle">Add</h3>
+      <button class="close-btn" id="closeFormModal">✕</button>
+    </header>
+
+    <div class="modal-body">
+      <form id="dynamicForm">
+        <!-- TABLE FORM -->
+        <div class="form-section hidden" id="tableForm">
+          <label>
+            Table Name
+            <input type="text" id="tableNameInput" placeholder="Table - 5" />
+          </label>
+        </div>
+
+        <!-- MENU FORM -->
+        <div class="form-section hidden" id="menuForm">
+          <label>
+            Item Name
+            <input type="text" id="menuNameInput" placeholder="Paneer Tikka" />
+          </label>
+
+          <label>
+            Category
+            <input type="text" id="menuCategoryInput" placeholder="Starter" />
+          </label>
+
+          <label>
+            Price
+            <input type="number" id="menuPriceInput" placeholder="199" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary">Save</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- bill summary modal -->
+<div class="modal-overlay hidden" id="billModal">
+  <div class="modal bill-modal">
+    <header class="modal-header">
+      <h3>Bill Summary</h3>
+      <button class="close-btn" id="closeBillModal">✕</button>
+    </header>
+
+    <div class="modal-body">
+      <div class="bill-header">
+        <p><strong>Table:</strong> <span id="billTableName">Table - 1</span></p>
+        <p><strong>Date:</strong> <span id="billDate">--</span></p>
+      </div>
+
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="billItems">
+          <!-- JS will inject rows -->
+          <tr>
+            <td>Paneer Tikka</td>
+            <td>2</td>
+            <td>₹199</td>
+            <td>₹398</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="bill-total">
+        <span>Grand Total</span>
+        <strong id="billGrandTotal">₹0</strong>
+      </div>
+    </div>
+
+    <footer class="modal-footer bill-footer">
+      <button class="btn-secondary" id="cancelBill">Cancel</button>
+       <button class="btn-secondary" id="printBill">Print</button>
+      <button class="btn-primary" id="confirmBill">Confirm & Close</button>
+    </footer>
+  </div>
+</div>
+
+  <script src="scripts/menuData.js"></script>
+  <script src="scripts/tableData.js"></script>
+  <script src="scripts/script.js"></script>
+
+</body>
+</html>
